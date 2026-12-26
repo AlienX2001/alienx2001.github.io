@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-production.mjs",
     "preview": "astro preview",
     "portrait": "node scripts/portrait.mjs",
     "resume": "pnpm run build && node scripts/resume.mjs",

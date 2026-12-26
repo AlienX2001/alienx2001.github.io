@@ -8,6 +8,8 @@ export default defineConfig({
   base: destination.pathname,
   trailingSlash: 'always',
   output: 'static',
+  compressHTML: true,
+  vite: { build: { sourcemap: false, minify: true } },
   integrations: [sitemap()],
   devToolbar: { enabled: false },
 });

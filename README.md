@@ -22,6 +22,8 @@ Open the local URL printed by Astro. To test an alternative deployment path in P
 
 ## Checks
 
+Every build checks the output for unexpected files, debugging code, source maps, development URLs and missing assets. When adding a new public asset, review the allowed paths in `scripts/check-production.mjs`. The Pages workflow also runs the browser checks before uploading the build.
+
 PDF generation and tests use Microsoft Edge on Windows when installed. Otherwise install a browser with `pnpm exec playwright install chromium`. Run `pnpm test` after building. Set `SCREENSHOTS=1` to save views in `tmp/`. Review the staged files, PDF links, metadata, and build output for private information.
 
 ## GitHub Pages
