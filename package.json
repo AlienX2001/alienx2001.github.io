@@ -1,0 +1,25 @@
+{
+  "name": "arpit-nandi-site",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "portrait": "node scripts/portrait.mjs",
+    "resume": "pnpm run build && node scripts/resume.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,53 @@
+---
+import type { Publication } from '../data/publications';
+import Authors from './Authors.astro';
+import Study from './Study.astro';
+interface Props { paper: Publication; number: number }
+const { paper, number } = Astro.props;
+const featured = paper.id === 'open-harmony';
+---
+<article id={paper.id} class:list={['paper', { featured }]}>
+  <div class="paper-main">
+    <div class="venue">
+      <a class="permalink" aria-label={`Link to publication ${number}`} href={`#${paper.id}`}>[{number}]</a>
+      <span class="eyebrow">{paper.venue} {paper.year}</span>
+      {paper.volume && <span>LNCS {paper.volume}, published {paper.publishedYear}</span>}
+      <span>pp. {paper.pages}</span>
+    </div>
+    <h3><a href={paper.url}>{paper.title}</a></h3>
+    <p class="authors"><Authors authors={paper.authors} /></p>
+    <p class="summary">{paper.summary}</p>
+    <div class="resources">
+      <a class="inline" href={paper.doi ? 'https://doi.org/' + paper.doi : paper.url}>{paper.doi ? 'DOI' : 'Paper'}</a>
+      {paper.pdf && <a class="inline" href={paper.pdf}>PDF</a>}
+      {paper.slides && <a class="inline" href={paper.slides}>Slides</a>}
+      <details>
+        <summary class="inline">Cite</summary>
+        <div class="citation">
+          <button class="inline" hidden>Copy BibTeX</button>
+          <span role="status"></span>
+          <pre tabindex="0">{paper.bibtex}</pre>
+        </div>
+      </details>
+    </div>
+  </div>
+  {featured && paper.pdf && <Study source={paper.pdf} />}
+</article>
+<script>
+  for (const box of document.querySelectorAll('.citation')) {
+    const button = box.querySelector('button')!;
+    const status = box.querySelector('span')!;
+    const pre = box.querySelector('pre')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent || '');
+        status.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(pre);
+        status.textContent = 'Text selected. Use your device’s copy command.';
+      }
+      setTimeout(() => { status.textContent = '' }, 3500);
+    });
+  }
+</script>

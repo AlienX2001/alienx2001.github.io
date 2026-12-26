@@ -1,0 +1,19 @@
+---
+interface Props { source: string }
+const { source } = Astro.props;
+const findings = [
+  { count: 56, label: 'Flaws in the Android literature' },
+  { count: 46, label: 'With equivalent functionality' },
+  { count: 24, label: 'Confirmed in versions studied' },
+];
+---
+<figure class="study">
+  <h4>Which Android design flaws also affected OpenHarmony?</h4>
+  {findings.map(({ count, label }) => (
+    <div class="finding">
+      <span>{label}</span><strong>{count}</strong>
+      <div class="track"><div style={{ width: count / findings[0].count * 100 + '%' }}></div></div>
+    </div>
+  ))}
+  <figcaption>From the <a href={source}>USENIX paper</a>, §1</figcaption>
+</figure>

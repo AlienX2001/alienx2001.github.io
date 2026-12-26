@@ -1,0 +1,72 @@
+---
+import { profile, home, resume } from '../data/profile';
+import '../styles/site.css';
+
+interface Props { title: string; description: string; isResume?: boolean }
+const { title, description, isResume } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ['Publications', home + '#publications'],
+  ['Experience', home + '#experience'],
+  ['Accomplishments', home + '#accomplishments'],
+  ['Résumé', resume],
+  ['Contact', home + '#contact'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={home + 'favicon.svg'} />
+    <link rel="sitemap" href={home + 'sitemap-index.xml'} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(home + 'preview.png', Astro.site)} />
+    <meta property="og:image:alt" content="Arpit Nandi, systems security researcher at Arizona State University" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap masthead">
+        {isResume
+          ? <a class="brand" href={home}>{profile.name}</a>
+          : <h1><a href={home}>{profile.name}</a></h1>}
+        <nav aria-label="Main">
+          <button class="menu" aria-expanded="false" aria-controls="links" hidden>Menu</button>
+          <div id="links">
+            {links.map(([label, href]) => <a href={href} aria-current={isResume && href === resume ? 'page' : undefined}>{label}</a>)}
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <a class="inline" href="#top">Back to top ↑</a>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.menu')!;
+      button.hidden = false;
+      const setMenu = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+      button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+      document.querySelector('nav')!.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          button.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

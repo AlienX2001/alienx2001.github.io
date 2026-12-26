@@ -1,0 +1,79 @@
+---
+import { existsSync } from 'node:fs';
+import Layout from '../components/Layout.astro';
+import Publication from '../components/Publication.astro';
+import { profile, home, resume, download } from '../data/profile';
+import { publications } from '../data/publications';
+import { experience, awards, teaching, service, education } from '../data/resume';
+
+const role = experience[0];
+const hasPortrait = existsSync('public/arpit-nandi.webp');
+---
+<Layout title="Arpit Nandi — Systems Security Research" description={profile.bio}>
+  <div class:list={['intro', { 'with-photo': hasPortrait }]}>
+    <p class="role">{role.role} at {role.org}</p>
+    {hasPortrait && (
+      <div class="portrait">
+        <img src={home + 'arpit-nandi.webp'} width="903" height="1200" alt={profile.name} fetchpriority="high" />
+      </div>
+    )}
+    <p>{profile.bio} My coauthors and I found <a href="#open-harmony">24 design flaws common to both systems</a>.</p>
+    <p>{profile.current} {profile.interests}</p>
+    <div class="actions">
+      <a href="#publications">View publications</a>
+      <a href={download} download>Download résumé (PDF)</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+    </div>
+  </div>
+  <section id="publications">
+    <h2 class="section-title">Publications</h2>
+    {publications.map((paper, i) => <Publication paper={paper} number={i + 1} />)}
+    <div class="ongoing">
+      <h3 class="eyebrow">Research in progress</h3>
+      <p>{profile.question}</p>
+    </div>
+  </section>
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    {experience.map(job => (
+      <div class="entry">
+        <span class="dates">{job.dates}</span>
+        <div>
+          <h3>{job.role}</h3>
+          <p class="org">{job.org}</p>
+        </div>
+        <p>{job.detail}</p>
+      </div>
+    ))}
+    <div class="entry">
+      <h3>Education</h3>
+      <div class="education">
+        {education.map(item => (
+          <p><strong>{item.degree}</strong>{item.focus && ', ' + item.focus}<br/>{item.org}, {item.date}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section id="accomplishments">
+    <h2 class="section-title">Accomplishments</h2>
+    <div class="highlights">
+      <div>
+        <h3>Teaching</h3>
+        <p>I was a teaching assistant for {teaching[0].role} at ASU and {teaching[1].role} at IIIT Delhi.</p>
+      </div>
+      {awards.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+      {service.map(item => <div><h3>{item.org}</h3><p>{item.detail}</p></div>)}
+    </div>
+    <a href={resume}>View full résumé</a>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>{profile.invitation}</p>
+      <div class="actions">
+        <a class="inline" href={profile.linkedin}>Connect on LinkedIn</a>
+        <a class="inline" href={profile.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Layout>

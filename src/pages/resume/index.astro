@@ -1,0 +1,74 @@
+---
+import Layout from '../../components/Layout.astro';
+import Authors from '../../components/Authors.astro';
+import Roles from '../../components/Roles.astro';
+import { profile, download } from '../../data/profile';
+import { education, experience, teaching, awards, skills, service } from '../../data/resume';
+import { publications } from '../../data/publications';
+import '../../styles/resume.css';
+---
+<Layout title="Arpit Nandi — Résumé" description="Education, research, publications, teaching, and security engineering experience of Arpit Nandi." isResume>
+  <div class="cv">
+    <div class="sheet">
+      <div class="cv-title">
+        <h1><span class="screen">Résumé</span><span class="print">{profile.name}</span></h1>
+        <a class="button primary" href={download} download>Download résumé (PDF)</a>
+      </div>
+      <div class="byline">
+        <span>{profile.city}</span>
+        <a href={profile.linkedin}>{profile.linkedin.slice(8, -1)}</a>
+        <a href={profile.github}>{profile.github.slice(8)}</a>
+      </div>
+      <section>
+        <h2>Education</h2>
+        {education.map(item => <div class="record">
+          <div class="record-head"><h3>{item.degree}{item.focus && ', ' + item.focus}</h3><span>{item.date}</span></div>
+          <div class="record-head"><p>{item.org}</p><p>GPA {item.gpa}</p></div>
+        </div>)}
+      </section>
+      <section>
+        <h2>Research and security experience</h2>
+        <Roles rows={experience} />
+      </section>
+      <section>
+        <h2>Research in progress</h2>
+        <p>{profile.question}</p>
+      </section>
+      <section>
+        <h2>Teaching</h2>
+        <Roles rows={teaching} teaching />
+      </section>
+    </div>
+    <div class="sheet">
+      <div class="print-title">{profile.name} <span>Résumé &nbsp; / &nbsp; 2</span></div>
+      <section>
+        <h2>Publications</h2>
+        {publications.map(paper => (
+          <div class="record">
+            <h3><a href={paper.url}>{paper.title}</a></h3>
+            <p><Authors authors={paper.authors} /></p>
+            <p class="proceedings">
+              {paper.booktitle} ({paper.venue} {paper.year}){paper.volume && ', LNCS ' + paper.volume + ', published ' + paper.publishedYear}, <span class="pages">pp. {paper.pages}.</span>
+              {paper.doi && <> <a href={'https://doi.org/' + paper.doi}>doi.org/{paper.doi}</a></>}
+              {paper.pdf && <> <a href={paper.pdf}>Open-access PDF</a></>}
+            </p>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>Selected technical skills</h2>
+        <dl>
+          {skills.map(([name, list]) => <div><dt>{name}</dt><dd>{list}</dd></div>)}
+        </dl>
+      </section>
+      <section>
+        <h2>Awards and certification</h2>
+        {awards.map(([, description]) => <p>{description}</p>)}
+      </section>
+      <section>
+        <h2>Leadership and service</h2>
+        <Roles rows={service} />
+      </section>
+    </div>
+  </div>
+</Layout>
